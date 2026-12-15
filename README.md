@@ -32,6 +32,7 @@ Then visit `http://localhost:8000`.
 - `curriculum-data.js` — the 16 chapters and which cases belong to each
 - `progress.js` — local progress, resume, export and import
 - `shelf.js` — the home page shelf
+- `casebook.css` — the one stylesheet each page links: it loads `styles.css` (the older layout) into a low-priority cascade layer, then `shelf.css`
 - `shelf.css` — the theme, built from `DESIGN.md`; `styles.css` provides the underlying layout
 
 ## Included behavior
@@ -68,7 +69,8 @@ All 16 chapters now contain three playable cases each. The cases share the reusa
 The visual design is documented in [`DESIGN.md`](DESIGN.md): "Casebook Shelf",
 where the 16 chapters are clothbound books on a shelf and each chapter's cloth
 color follows you onto its case and Field Guide pages. `shelf.css` applies those
-tokens on top of the structural layout in `styles.css`, and `shelf.js` runs the
+tokens on top of the structural layout in `styles.css`, which sits in a lower
+cascade layer so the theme always wins, and `shelf.js` runs the
 home page shelf. Case previews stay isolated in sandboxed iframes, so their CSS
 exercises keep the typography and layout being investigated.
 

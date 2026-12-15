@@ -1,6 +1,6 @@
 # ADR-0001: How the theme stylesheet overrides the legacy stylesheet
 
-**Status:** Proposed
+**Status:** Accepted (implemented 2026-12-16)
 **Date:** 2026-11-28
 **Deciders:** Project owner
 
@@ -100,9 +100,9 @@ The one real risk in C is browser support for `@import … layer()`. The audienc
 
 ## Action items
 
-1. [ ] Create `casebook.css` with the two `@import` lines; link it from `index.html`, `cases.html`, `case.html` and `field-guide.html` in place of the two current links.
-2. [ ] Remove the 17 `!important` declarations from the type reset layer in `shelf.css`, then confirm the fonts and case are unchanged on all four pages.
-3. [ ] Delete the 44 unused selectors from `styles.css` (list in this ADR's context section; re-check with a grep across `*.html` and `*.js` first).
+1. [x] Create `casebook.css` with the two `@import` lines; link it from `index.html`, `cases.html`, `case.html` and `field-guide.html` in place of the two current links.
+2. [x] Remove the 17 `!important` declarations from the type reset layer in `shelf.css`, then confirm the fonts and case are unchanged on all four pages.
+3. [x] Delete the 44 unused selectors from `styles.css` (list in this ADR's context section; re-check with a grep across `*.html` and `*.js` first).
 4. [ ] Run `node --test tests/progress.cjs` and `tests/browser.cjs` (needs Playwright), and screenshot all four pages at 1440px and 390px.
-5. [ ] Add a line to DESIGN.md's Do's and Don'ts: "Don't use `!important` in `shelf.css`; if `styles.css` wins, move the rule out of the legacy layer."
+5. [x] Add a line to DESIGN.md's Do's and Don'ts: "Don't use `!important` in `shelf.css`; if `styles.css` wins, move the rule out of the legacy layer."
 6. [ ] Follow-up, ongoing: move the case workspace, Field Guide and lab rules out of `styles.css` as each is edited, until it can be deleted.

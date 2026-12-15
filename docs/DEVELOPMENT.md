@@ -14,7 +14,7 @@ Edit exercises in `case-data.js`, curriculum in `curriculum-data.js`, editor/che
 
 ### Changing the design
 
-[`DESIGN.md`](../DESIGN.md) is the source of truth for colors, type, radii and components. `shelf.css` implements it as CSS custom properties and loads after `styles.css`, which still provides structural layout. When a change adds or alters a color, type level, shape or component, update `DESIGN.md` in the same change and lint it:
+[`DESIGN.md`](../DESIGN.md) is the source of truth for colors, type, radii and components. `shelf.css` implements it as CSS custom properties. Each page links one entry stylesheet, `casebook.css`, which imports `styles.css` into a low-priority `legacy` cascade layer and then imports `shelf.css` unlayered. `styles.css` still provides structural layout. When a change adds or alters a color, type level, shape or component, update `DESIGN.md` in the same change and lint it:
 
 ```bash
 npx -y @google/design.md@0.4.0 lint --format json DESIGN.md
@@ -22,7 +22,7 @@ npx -y @google/design.md@0.4.0 lint --format json DESIGN.md
 
 Aim for 0 errors and 0 warnings.
 
-`shelf.css` currently uses `!important` in its type reset layer to beat fonts and uppercase that `styles.css` hard-codes. [ADR-0001](adr/0001-theme-stylesheet-layering.md) and [issue #1](https://github.com/tinapaaay/CSS_Casebook_MVP_v1/issues/1) describe the plan to remove that. Until then, if `styles.css` wins somewhere, override it in `shelf.css` rather than editing the old rule's font or color.
+Because of the layer, any rule in `shelf.css` beats any rule in `styles.css`, whatever its specificity, so `shelf.css` needs no `!important` to override old fonts or case ([ADR-0001](adr/0001-theme-stylesheet-layering.md)). When you touch a component, move its structural rules from `styles.css` into `shelf.css`. Once `styles.css` is empty, delete it and its `@import`.
 
 ### Adding a chapter
 
@@ -41,6 +41,7 @@ A new chapter needs all four of these, or the shelf and colors break:
 - [`case-data.js`](../case-data.js)
 - [`case-engine.js`](../case-engine.js)
 - [`case.html`](../case.html)
+- [`casebook.css`](../casebook.css) — the one stylesheet each page links; layers `styles.css` under `shelf.css`
 - [`cases.html`](../cases.html)
 - [`curriculum-data.js`](../curriculum-data.js)
 - [`field-guide.html`](../field-guide.html)
@@ -52,7 +53,7 @@ A new chapter needs all four of these, or the shelf and colors break:
 - [`progress.js`](../progress.js)
 - [`shelf.css`](../shelf.css) — theme from [`DESIGN.md`](../DESIGN.md)
 - [`shelf.js`](../shelf.js) — home page shelf
-- [`styles.css`](../styles.css)
+- [`styles.css`](../styles.css) — older structural layout, loaded in the `legacy` cascade layer
 
 ## Verification
 
@@ -69,7 +70,7 @@ Run `tests/browser.cjs` in a browser window that has focus. Cases 016 and 031 ch
 
 The site is published with GitHub Pages from the root of the `main` branch: <https://tinapaaay.github.io/CSS_Casebook_MVP_v1/>. Merging to `main` triggers a rebuild, usually live within a couple of minutes. There is no build step, application server or environment configuration.
 
-Scripts and stylesheets are linked with `?v=N` query strings. When you change one, bump its number in every HTML page that links it so returning visitors don't get a cached old copy.
+Scripts and stylesheets are linked with `?v=N` query strings. When you change one, bump its number in every HTML page that links it so returning visitors don't get a cached old copy. For `styles.css` or `shelf.css`, bump the number on its `@import` line in `casebook.css` and on the `casebook.css` link in all four pages.
 
 Paths are relative and the site lives under `/CSS_Casebook_MVP_v1/`, so never start a link or asset path with `/`. After publishing, open the live URL and check the home page, one case and the Field Guide.
 
