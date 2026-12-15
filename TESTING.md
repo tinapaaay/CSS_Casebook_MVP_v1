@@ -19,7 +19,7 @@ Every checkbox includes the expected result. Mark a test only after observing th
 
 - [ ] Start from the project served as a static site. Expected: Pages load without a server-side runtime or build step.
 - [ ] Open the browser console before testing. Expected: No uncaught JavaScript errors appear during the smoke test.
-- [ ] Confirm the repository contains the expected static files. Expected: `index.html`, `cases.html`, `field-guide.html`, `case.html`, `case-data.js`, `case-engine.js`, `field-guide.js`, `flexbox-lab.js`, `library.js`, `progress.js`, `shelf.js`, `shelf.css`, and `styles.css` are present.
+- [ ] Confirm the repository contains the expected static files. Expected: `index.html`, `cases.html`, `field-guide.html`, `case.html`, `case-data.js`, `case-engine.js`, `field-guide.js`, `flexbox-lab.js`, `library.js`, `progress.js`, `shelf.js`, `casebook.css`, `shelf.css`, and `styles.css` are present.
 - [ ] Record the current local progress state before testing. Expected: Existing progress is not deleted or renamed by setup.
 - [ ] Prepare one clean browser profile or a separate test origin for fresh-state testing. Expected: Fresh-state tests do not overwrite the tester’s normal progress.
 - [ ] Prepare a second browser profile or retained local-storage state for existing-progress testing. Expected: Existing-progress tests begin with known incomplete, attempted, completed, lesson, and review records.

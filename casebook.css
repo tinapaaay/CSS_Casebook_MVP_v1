@@ -1,0 +1,6 @@
+/* casebook.css: the one stylesheet each page links.
+   styles.css goes into the low-priority "legacy" layer. shelf.css stays
+   unlayered, so every rule in it beats styles.css without !important.
+   See docs/adr/0001-theme-stylesheet-layering.md. */
+@import url("styles.css?v=2") layer(legacy);
+@import url("shelf.css?v=2");

@@ -76,24 +76,25 @@
 
 /* ---------- Type reset layer ----------
    styles.css sets fonts, uppercase and tracking inside many `font:` shorthands.
-   These !important rules put every element back on the DESIGN.md type system. */
+   It sits in the "legacy" cascade layer (see casebook.css), so these plain
+   rules put every element back on the DESIGN.md type system. */
 body,
 body *:not(svg):not(svg *) {
-  font-family: var(--font-body) !important;
-  text-transform: none !important;
-  letter-spacing: normal !important;
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: normal;
 }
 body :is(pre, code, kbd, textarea, #css-editor, .line-numbers, .lab-output pre, #generated-css),
 body :is(pre, code) * {
-  font-family: var(--font-code) !important;
+  font-family: var(--font-code);
 }
 body :is(h1, h2, .brand, .spine, .book-no, .book-spine h2, .open-book-cover h2) {
-  font-family: var(--font-display) !important;
+  font-family: var(--font-display);
   font-weight: 800;
 }
-body h1 { letter-spacing: -0.035em !important; }
-body h2 { letter-spacing: -0.025em !important; }
-body .shelf-intro h1 { letter-spacing: -0.045em !important; }
+body h1 { letter-spacing: -0.035em; }
+body h2 { letter-spacing: -0.025em; }
+body .shelf-intro h1 { letter-spacing: -0.045em; }
 
 /* ---------- Base ---------- */
 body {
@@ -161,7 +162,7 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   color: var(--primary);
   font-size: 1.25rem;
   line-height: 1;
-  letter-spacing: -0.02em !important;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 .public-header nav {
@@ -319,7 +320,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   transform: rotate(180deg);
   font-size: 1rem;
   line-height: 1;
-  letter-spacing: -0.01em !important;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
   cursor: pointer;
@@ -583,7 +584,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .preview-card { border-radius: 0 var(--rounded-panel) var(--rounded-panel) 0; }
 .panel-header { min-height: 60px; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--rule); }
 .editor-card .panel-header { border-color: rgba(241, 236, 226, 0.16); }
-.panel-header h2 { margin: 0; font-size: 1rem !important; font-family: var(--font-body) !important; font-weight: 600; letter-spacing: normal !important; }
+.panel-header h2 { margin: 0; font-size: 1rem; font-family: var(--font-body); font-weight: 600; letter-spacing: normal; }
 .draft-status { color: var(--on-primary-muted); font-size: 0.8125rem; }
 .line-numbers { color: var(--on-primary-muted); border-right: 1px solid rgba(241, 236, 226, 0.16); font-size: 0.875rem; line-height: 1.72; }
 #css-editor { color: var(--on-primary); font-size: 0.875rem; line-height: 1.72; caret-color: #e3b95b; }
@@ -853,10 +854,10 @@ dialog h2 { margin: 0 0 var(--space-3); font-size: 1.375rem; }
   border-radius: var(--rounded-full);
   color: var(--primary);
   background: var(--surface);
-  font-family: var(--font-body) !important;
+  font-family: var(--font-body);
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: normal !important;
+  letter-spacing: normal;
   transform: none;
   box-shadow: none;
 }

@@ -325,5 +325,6 @@ A card never gets a pill radius, and a button never gets a panel radius.
 - Don't use uppercase, tracked-out labels, middle-dot meta strings ("A · B · C") or arrows on button text.
 - Do rotate spine text only on the wide shelf. Below 760px, books lie flat and text reads left to right.
 - Don't add shadows to cards, panels or buttons. Group with spacing, the sunk color or a 1px rule.
+- Don't use `!important` in `shelf.css` to beat old styles. `styles.css` sits in the low-priority `legacy` cascade layer, so `shelf.css` already wins; if `styles.css` still wins somewhere, move that rule out of the legacy layer.
 - Do give every motion a `prefers-reduced-motion` fallback. The spine widening is the only ambient motion, and it is instant when reduced motion is on.
 - Do add a new chapter by adding one `chapter-NN` color that keeps its text at 7:1 or better, plus its `spine-NN` component.
